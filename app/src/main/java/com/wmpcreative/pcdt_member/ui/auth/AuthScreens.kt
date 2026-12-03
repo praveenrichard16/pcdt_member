@@ -8,8 +8,8 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -101,13 +101,11 @@ fun LoginScreen(
             .background(
                 Brush.verticalGradient(
                     colors = listOf(
-                        Color(0xFF071A2E),
-                        Color(0xFF0A3A6E),
-                        Color(0xFF0F6BB5),
-                        PcdtCanvas,
+                        Color(0xFFFFFFFF),
+                        Color(0xFFF3F8FD),
+                        PcdtBlueSoft,
+                        Color(0xFFEEF5FB),
                     ),
-                    startY = 0f,
-                    endY = 1400f,
                 ),
             ),
     ) {
@@ -117,7 +115,7 @@ fun LoginScreen(
                 .offset(x = 28.dp, y = 72.dp)
                 .size(160.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.06f)),
+                .background(PcdtBlue.copy(alpha = 0.06f)),
         )
         Box(
             modifier = Modifier
@@ -125,7 +123,7 @@ fun LoginScreen(
                 .offset(x = (-36).dp, y = 180.dp)
                 .size(120.dp)
                 .clip(CircleShape)
-                .background(PcdtGreen.copy(alpha = 0.12f)),
+                .background(PcdtGreen.copy(alpha = 0.08f)),
         )
 
         Column(
@@ -143,23 +141,25 @@ fun LoginScreen(
                 painter = painterResource(R.drawable.pcdt_logo_full),
                 contentDescription = "PCDT NGO",
                 modifier = Modifier
-                    .fillMaxWidth(0.82f)
-                    .height(84.dp),
+                    .fillMaxWidth(0.88f)
+                    .height(96.dp),
                 contentScale = ContentScale.Fit,
             )
             Spacer(Modifier.height(10.dp))
             Text(
                 text = "Member portal",
-                color = Color.White.copy(alpha = 0.82f),
+                color = PcdtMuted,
                 style = MaterialTheme.typography.bodyMedium,
             )
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(24.dp))
 
             Surface(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(1.dp, PcdtLine, CardShape),
                 shape = CardShape,
                 color = Color.White,
-                shadowElevation = 10.dp,
+                shadowElevation = 4.dp,
                 tonalElevation = 0.dp,
             ) {
                 Column(
