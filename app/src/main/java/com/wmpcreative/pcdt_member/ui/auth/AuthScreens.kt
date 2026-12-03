@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -113,7 +114,7 @@ fun LoginScreen(
         Box(
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(top = 72.dp, end = (-20).dp)
+                .offset(x = 28.dp, y = 72.dp)
                 .size(160.dp)
                 .clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.06f)),
@@ -121,7 +122,7 @@ fun LoginScreen(
         Box(
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(top = 180.dp, start = (-40).dp)
+                .offset(x = (-36).dp, y = 180.dp)
                 .size(120.dp)
                 .clip(CircleShape)
                 .background(PcdtGreen.copy(alpha = 0.12f)),

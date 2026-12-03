@@ -30,6 +30,7 @@ class MemberRepository(
         photoUri: Uri?,
         aadhaarUri: Uri?,
         bankDocUri: Uri?,
+        rationCardUri: Uri? = null,
     ): UserDto {
         val bodyFields = fields.mapValues { it.value.toPlainBody() }
         return apiCall {
@@ -38,6 +39,7 @@ class MemberRepository(
                 photo = photoUri?.toPart("photo"),
                 aadhaar_doc = aadhaarUri?.toPart("aadhaar_doc"),
                 bank_doc = bankDocUri?.toPart("bank_doc"),
+                ration_card_doc = rationCardUri?.toPart("ration_card_doc"),
             )
         }
     }

@@ -44,6 +44,7 @@ interface PcdtApi {
         @Part photo: MultipartBody.Part? = null,
         @Part aadhaar_doc: MultipartBody.Part? = null,
         @Part bank_doc: MultipartBody.Part? = null,
+        @Part ration_card_doc: MultipartBody.Part? = null,
     ): ApiEnvelope<UserDto>
 
     @GET("member/registration")

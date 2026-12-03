@@ -1,6 +1,5 @@
 package com.wmpcreative.pcdt_member.ui.registration
 
-import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -29,10 +28,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.wmpcreative.pcdt_member.data.api.ApiException
 import com.wmpcreative.pcdt_member.data.repo.MemberRepository
+import com.wmpcreative.pcdt_member.ui.docs.openMemberDocument
 import com.wmpcreative.pcdt_member.ui.payments.RazorpayHelper
+import com.wmpcreative.pcdt_member.ui.util.obj
 import com.wmpcreative.pcdt_member.ui.util.str
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
@@ -45,10 +47,13 @@ fun RegistrationScreen(
     onDone: () -> Unit,
     onBack: () -> Unit,
 ) {
+    val context = LocalContext.current
     var data by remember { mutableStateOf<JsonObject?>(null) }
     var utr by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
+    var downloading by remember { mutableStateOf(false) }
+    var userId by remember { mutableStateOf<Int?>(null) }
     var proofUri by remember { mutableStateOf<android.net.Uri?>(null) }
     val scope = rememberCoroutineScope()
     val pickProof = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { proofUri = it }
@@ -56,6 +61,8 @@ fun RegistrationScreen(
     LaunchedEffect(Unit) {
         try {
             data = memberRepository.registration()
+            userId = data?.obj("user")?.str("id")?.toIntOrNull()
+                ?: memberRepository.profileBundle().obj("user")?.str("id")?.toIntOrNull()
         } catch (e: Exception) {
             error = e.message
         }
@@ -81,6 +88,33 @@ fun RegistrationScreen(
         ) {
             error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             Text("Amount due: ₹${data?.str("registration_fee").orEmpty()}", style = MaterialTheme.typography.headlineSmall)
+            if (userId != null) {
+                OutlinedButton(
+                    onClick = {
+                        scope.launch {
+                            downloading = true
+                            error = null
+                            try {
+                                openMemberDocument(
+                                    context = context,
+                                    memberRepository = memberRepository,
+                                    type = "membership-application",
+                                    id = userId!!,
+                                    fileName = "PCDT-Membership-Application.pdf",
+                                )
+                            } catch (e: Exception) {
+                                error = e.message
+                            } finally {
+                                downloading = false
+                            }
+                        }
+                    },
+                    enabled = !downloading,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    if (downloading) CircularProgressIndicator() else Text("Download Form")
+                }
+            }
             Button(
                 onClick = {
                     scope.launch {

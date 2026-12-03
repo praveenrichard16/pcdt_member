@@ -56,13 +56,21 @@ data class UserDto(
     val phone: String? = null,
     @SerialName("member_code") val memberCode: String? = null,
     @SerialName("has_paid_registration") val hasPaidRegistration: Boolean = false,
+    @SerialName("membership_application_url") val membershipApplicationUrl: String? = null,
     val profile: ProfileDto? = null,
 )
 
 @Serializable
 data class ProfileDto(
+    @SerialName("application_number") val applicationNumber: String? = null,
+    @SerialName("membership_type") val membershipType: String? = null,
     @SerialName("kyc_status") val kycStatus: String? = null,
     @SerialName("kyc_remarks") val kycRemarks: String? = null,
+    @SerialName("husband_or_father_name") val husbandOrFatherName: String? = null,
+    val dob: String? = null,
+    val gender: String? = null,
+    @SerialName("education_qualification") val educationQualification: String? = null,
+    @SerialName("marital_status") val maritalStatus: String? = null,
     val occupation: String? = null,
     @SerialName("address_line") val addressLine: String? = null,
     @SerialName("village_or_ward") val villageOrWard: String? = null,
@@ -71,6 +79,7 @@ data class ProfileDto(
     val state: String? = null,
     val pincode: String? = null,
     @SerialName("monthly_family_income") val monthlyFamilyIncome: String? = null,
+    @SerialName("ration_card_number") val rationCardNumber: String? = null,
     @SerialName("bank_account_name") val bankAccountName: String? = null,
     @SerialName("bank_account_number") val bankAccountNumber: String? = null,
     @SerialName("bank_name") val bankName: String? = null,
@@ -78,8 +87,12 @@ data class ProfileDto(
     @SerialName("nominee_name") val nomineeName: String? = null,
     @SerialName("nominee_relation") val nomineeRelation: String? = null,
     @SerialName("nominee_phone") val nomineePhone: String? = null,
+    @SerialName("interested_schemes") val interestedSchemes: List<String> = emptyList(),
+    @SerialName("attached_documents") val attachedDocuments: List<String> = emptyList(),
+    @SerialName("declaration_place") val declarationPlace: String? = null,
     @SerialName("photo_url") val photoUrl: String? = null,
     @SerialName("aadhaar_masked") val aadhaarMasked: String? = null,
+    @SerialName("has_photo") val hasPhoto: Boolean = false,
 )
 
 @Serializable
