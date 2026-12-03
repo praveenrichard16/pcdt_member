@@ -8,20 +8,33 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val LightColors = lightColorScheme(
-    primary = PcdtGreen,
+    primary = PcdtBlue,
     onPrimary = Color.White,
-    secondary = PcdtAccent,
+    primaryContainer = PcdtBlueSoft,
+    onPrimaryContainer = PcdtBlueDark,
+    secondary = PcdtGreen,
     onSecondary = Color.White,
-    background = PcdtSurface,
-    onBackground = PcdtOnSurface,
-    surface = Color.White,
-    onSurface = PcdtOnSurface,
+    tertiary = PcdtOrange,
+    onTertiary = Color.White,
+    background = PcdtCanvas,
+    onBackground = PcdtInk,
+    surface = PcdtCard,
+    onSurface = PcdtInk,
+    onSurfaceVariant = PcdtMuted,
+    outline = PcdtLine,
+    error = Color(0xFFB42318),
 )
 
 private val DarkColors = darkColorScheme(
-    primary = PcdtGreen,
-    onPrimary = Color.White,
-    secondary = PcdtAccent,
+    primary = Color(0xFF6BB0F0),
+    onPrimary = PcdtBlueDark,
+    secondary = PcdtGreen,
+    onSecondary = Color.White,
+    tertiary = PcdtOrange,
+    background = Color(0xFF0B1520),
+    onBackground = Color(0xFFE8EEF5),
+    surface = Color(0xFF132233),
+    onSurface = Color(0xFFE8EEF5),
 )
 
 @Composable
